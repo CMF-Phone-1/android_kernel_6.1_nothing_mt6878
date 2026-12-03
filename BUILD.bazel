@@ -197,7 +197,7 @@ define_common_kernels(target_configs = {
 #  configs to reduce the size. Hence, not using mixed build.
 kernel_build(
     name = "kernel_aarch64_microdroid",
-    srcs = ["//common:kernel_aarch64_sources"],
+    srcs = ["//vendor/nothing/mt6878:kernel_aarch64_sources"],
     outs = [
         "Image",
         "System.map",
@@ -224,7 +224,7 @@ copy_to_dist_dir(
 
 kernel_build(
     name = "kernel_aarch64_microdroid_16k",
-    srcs = ["//common:kernel_aarch64_sources"],
+    srcs = ["//vendor/nothing/mt6878:kernel_aarch64_sources"],
     outs = [
         "Image",
         "System.map",
@@ -254,7 +254,7 @@ copy_to_dist_dir(
 #  configs to reduce the size. Hence, not using mixed build.
 kernel_build(
     name = "kernel_x86_64_microdroid",
-    srcs = ["//common:kernel_x86_64_sources"],
+    srcs = ["//vendor/nothing/mt6878:kernel_x86_64_sources"],
     outs = X86_64_OUTS,
     arch = "x86_64",
     build_config = "build.config.microdroid.x86_64",
@@ -275,7 +275,7 @@ copy_to_dist_dir(
 
 kernel_build(
     name = "kernel_aarch64_crashdump",
-    srcs = ["//common:kernel_aarch64_sources"],
+    srcs = ["//vendor/nothing/mt6878:kernel_aarch64_sources"],
     outs = [
         "Image",
     ],
@@ -297,7 +297,7 @@ copy_to_dist_dir(
 
 kernel_build(
     name = "kernel_x86_64_crashdump",
-    srcs = ["//common:kernel_x86_64_sources"],
+    srcs = ["//vendor/nothing/mt6878:kernel_x86_64_sources"],
     outs = X86_64_OUTS,
     arch = "x86_64",
     build_config = "build.config.crashdump.x86_64",
@@ -805,7 +805,7 @@ copy_to_dist_dir(
 # - --allow-undeclared-modules must be used so modules are not declared or copied.
 # - No dist target because these are build tests. We don't care about the artifacts.
 
-# tools/bazel build --allow_undeclared_modules //common:kernel_aarch64_allmodconfig
+# tools/bazel build --allow_undeclared_modules //vendor/nothing/mt6878:kernel_aarch64_allmodconfig
 kernel_build(
     name = "kernel_aarch64_allmodconfig",
     # Hack to actually check the build.
@@ -815,7 +815,7 @@ kernel_build(
     visibility = ["//visibility:private"],
 )
 
-# tools/bazel build --allow_undeclared_modules //common:kernel_x86_64_allmodconfig
+# tools/bazel build --allow_undeclared_modules //vendor/nothing/mt6878:kernel_x86_64_allmodconfig
 kernel_build(
     name = "kernel_x86_64_allmodconfig",
     # Hack to actually check the build.
@@ -826,7 +826,7 @@ kernel_build(
     visibility = ["//visibility:private"],
 )
 
-# tools/bazel build --allow_undeclared_modules //common:kernel_arm_allmodconfig
+# tools/bazel build --allow_undeclared_modules //vendor/nothing/mt6878:kernel_arm_allmodconfig
 kernel_build(
     name = "kernel_arm_allmodconfig",
     # Hack to actually check the build.
